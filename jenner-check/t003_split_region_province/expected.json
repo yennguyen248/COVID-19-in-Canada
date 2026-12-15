@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T08:01:15.924862Z",
+  "_captured_run_id": "r_66016470c1a542e984cec2d52465a23e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.JOIN has 4 observations and 2 variables.",
+    "NOTE: The data set WORK.JOIN has 4 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,157 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the recovered time series the script loads from CAS */
+5          data covid_recovered;
+6          	input province :$14. date_recovered :$10. cumulative_recovered :$8.;
+7          	datalines;
+17         ;
+18         run;
+
+NOTE: The data set WORK.COVID_RECOVERED has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         /* stand-in for the testing time series */
+21         data covid_test;
+22         	input province :$14. date_testing :$10. cumulative_testing :$12.;
+23         	datalines;
+31         ;
+32         run;
+
+NOTE: The data set WORK.COVID_TEST has 7 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34         /*Reform Recover and Test for Province_level aggregation*/
+35         /*Recovered*/
+36         data rec;
+37         set covid_recovered;
+38         new_date=input(date_recovered,ddmmyy10.);
+39         format new_date date9.;
+40         drop date_recovered;
+41         rename new_date=date_rec;
+42         cum_rec_new=input(cumulative_recovered, comma12.0);
+43         format cum_rec_new comma12.0;
+44         drop cumulative_recovered;
+45         rename cum_rec_new=cum_rec;
+46         run;
+
+NOTE: There were 9 observations read from the data set WORK.COVID_RECOVERED.
+NOTE: The data set WORK.REC has 9 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+47
+48         data rec;
+49         set rec;
+50         format Prov_ABB $20.;
+51         if province="Ontario" then Prov_ABB="ON";
+52         else if province="Quebec" then Prov_ABB="QC";
+53         else if province="Alberta" then Prov_ABB="AB";
+54         else if province="BC" then Prov_ABB="BC";
+55         else if province="Manitoba" then Prov_ABB="MB";
+56         else if province="New Brunswick" then Prov_ABB="NB";
+57         else if province="Saskatchewan" then Prov_ABB="SK";
+58         else if province="Yukon" then Prov_ABB="YT";
+59         else if province="NWT" then Prov_ABB="NT";
+60         else if province="NL" then Prov_ABB="NL";
+61         else if province="PEI" then Prov_ABB="PE";
+62         else if province="Nova Scotia" then Prov_ABB="NS";
+63         else if province="Nunavut" then Prov_ABB="NU";
+64         else Prov_ABB=province;
+65         run;
+
+NOTE: There were 9 observations read from the data set WORK.REC.
+NOTE: The data set WORK.REC has 9 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+66
+67         proc sql;
+68         create table prep_rec as
+69         select distinct Prov_ABB as Prov,
+70         max(cum_rec) as Recovered
+71         from work.rec
+72         group by Prov;
+NOTE: Table WORK.PREP_REC created, with 6 rows and 2 columns.
+73         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+74
+75         /*Tests*/
+76         data test;
+77         set covid_test;
+78         new_date=input(date_testing,ddmmyy10.);
+79         format new_date date9.;
+80         drop date_testing;
+81         rename new_date=date_test;
+82         cum_test_new=input(cumulative_testing, comma12.0);
+83         format cum_test_new comma12.0;
+84         drop cumulative_testing;
+85         rename cum_test_new=cum_test;
+86         run;
+
+NOTE: There were 7 observations read from the data set WORK.COVID_TEST.
+NOTE: The data set WORK.TEST has 7 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+87
+88         data test;
+89         set test;
+90         format Prov_ABB $20.;
+91         if province="Ontario" then Prov_ABB="ON";
+92         else if province="Quebec" then Prov_ABB="QC";
+93         else if province="Alberta" then Prov_ABB="AB";
+94         else if province="BC" then Prov_ABB="BC";
+95         else if province="Manitoba" then Prov_ABB="MB";
+96         else if province="New Brunswick" then Prov_ABB="NB";
+97         else if province="Saskatchewan" then Prov_ABB="SK";
+98         else if province="Yukon" then Prov_ABB="YT";
+99         else if province="NWT" then Prov_ABB="NT";
+100        else if province="NL" then Prov_ABB="NL";
+101        else if province="PEI" then Prov_ABB="PE";
+102        else if province="Nova Scotia" then Prov_ABB="NS";
+103        else if province="Nunavut" then Prov_ABB="NU";
+104        else Prov_ABB=province;
+105        run;
+
+NOTE: There were 7 observations read from the data set WORK.TEST.
+NOTE: The data set WORK.TEST has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+106
+107        proc sql;
+108        create table prep_test as
+109        select distinct Prov_ABB as Prov,
+110        max(cum_test) as Tests
+111        from work.test
+112        group by Prov;
+NOTE: Table WORK.PREP_TEST created, with 5 rows and 2 columns.
+113        quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+114

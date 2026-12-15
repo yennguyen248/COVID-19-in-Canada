@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_recovered_tests",
+  "source_file": "code/COVID_CANADA.sas",
+  "source_blob_sha": "9a66b0c10ebdc27a30004fbab7766df90d9f5011",
+  "source_commit": "745902eb4bb6e92e3ad4ba5961b9b740fdcc9754",
+  "notes": "lines 539-619: recovered and testing series reshaped (date/number parsing, province abbreviations, max per province); mock covid_recovered and covid_test tables"
+}

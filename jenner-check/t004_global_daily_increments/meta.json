@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_global_daily_increments",
+  "source_file": "code/GLOBAL_Scrape.sas",
+  "source_blob_sha": "a218ff9a4bb0122dd1fc0a3ef4019ef13d9e13b0",
+  "source_commit": "745902eb4bb6e92e3ad4ba5961b9b740fdcc9754",
+  "notes": "lines 161-187: combine confirmed/deaths/recovered and compute daily increments with lag1 outside China; mock confirmed/deaths/recovered tables, final proc export omitted from the bundle"
+}

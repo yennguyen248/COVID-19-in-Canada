@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_daily_cases_deaths",
+  "source_file": "code/COVID_CANADA.sas",
+  "source_blob_sha": "9a66b0c10ebdc27a30004fbab7766df90d9f5011",
+  "source_commit": "745902eb4bb6e92e3ad4ba5961b9b740fdcc9754",
+  "notes": "lines 344-537: per-region daily case/death counts, gap-filled date grid, cumulative and growth columns, joined; mock mycovid.COVID_19_CANADA_CASE/DEATH tables (12 and 7 rows) replace the CAS-loaded individual-level data"
+}

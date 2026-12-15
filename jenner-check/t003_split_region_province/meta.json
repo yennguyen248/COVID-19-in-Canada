@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_split_region_province",
+  "source_file": "code/COVID_CANADA.sas",
+  "source_blob_sha": "9a66b0c10ebdc27a30004fbab7766df90d9f5011",
+  "source_commit": "745902eb4bb6e92e3ad4ba5961b9b740fdcc9754",
+  "notes": "lines 621-636: split Region/Province with kindexc/ksubstr; mock work.join with 4 rows"
+}

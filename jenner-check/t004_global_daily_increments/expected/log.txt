@@ -1,0 +1,93 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-ins for the CSSE time series that the macro assembles */
+5          data confirmed;
+6          	input province_state :$12. country_region :$12. lat long group date :date9. confirmed;
+7          	format date yymmdd10.;
+8          	datalines;
+15         ;
+16         run;
+
+NOTE: The data set WORK.CONFIRMED has 6 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17
+18         data deaths;
+19         	input deaths;
+20         	datalines;
+27         ;
+28         run;
+
+NOTE: The data set WORK.DEATHS has 6 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         data recovered;
+31         	input recovered date :date9. group;
+32         	format date yymmdd10.;
+33         	datalines;
+40         ;
+41         run;
+
+NOTE: The data set WORK.RECOVERED has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         data COVID_19;
+44         	set confirmed(keep=province_state country_region lat long confirmed);
+45         	set deaths(keep=deaths);
+46         	set recovered(keep=recovered date group);
+47         run;
+
+NOTE: There were 6 observations read from the data set WORK.CONFIRMED.
+NOTE: There were 6 observations read from the data set WORK.DEATHS.
+NOTE: There were 6 observations read from the data set WORK.RECOVERED.
+NOTE: The data set WORK.COVID_19 has 6 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+48
+49         data covid_19;
+50         	set covid_19;
+51         	by group;
+52
+53         	if country_region not in ("Mainland China","China") then
+54         		do;
+55         			incc=confirmed-lag1(confirmed);
+56         			incd=deaths-lag1(deaths);
+57         			incr=recovered-lag1(recovered);
+58         		end;
+59
+60         	if first.group and country_region not in ("Mainland China","China") then
+61         		do;
+62         			incc=confirmed;
+63         			incd=deaths;
+64         			incr=recovered;
+65         		end;
+66
+67         	drop group;
+68         run;
+NOTE: Missing values were generated as a result of performing an operation on missing values.
+      Each place is given by: (Number of times) at (Line):(Column).
+      1 at 55:18   1 at 56:15   1 at 57:18
+
+NOTE: There were 6 observations read from the data set WORK.COVID_19.
+NOTE: The data set WORK.COVID_19 has 6 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

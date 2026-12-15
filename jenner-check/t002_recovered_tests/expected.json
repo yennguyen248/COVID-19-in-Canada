@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T08:01:15.924163Z",
+  "_captured_run_id": "r_1f92d735f8154a0a81014eacb0d4547e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.COVID_RECOVERED has 9 observations and 3 variables.",
+    "NOTE: The data set WORK.TEST has 7 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

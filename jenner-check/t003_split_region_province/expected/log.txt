@@ -1,0 +1,43 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* stand-in for the joined case/death table built earlier in the pipeline */
+5          data join;
+6          	length Region_province $40;
+7          	input Region_province :$40. cases;
+8          	datalines;
+13         ;
+14         run;
+
+NOTE: The data set WORK.JOIN has 4 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+15
+16         /*SPLIT REGION_PROVINCE*/
+17         data join;
+18         set join;
+19         drop temp len;
+20         length Region $1024 Province $1024;
+21         temp = kindexc("Region_province"n, "/");
+22         len = length("Region_province"n);
+23         if temp <= 0 then do;
+24         Region = "Region_province"n;
+25         Province = "";
+26         end;
+27         else do;
+28         Region= ksubstr("Region_province"n, 1, temp-1);
+29         Province = ksubstr("Region_province"n, temp+1, len-temp );
+30         end;
+31         run;
+
+NOTE: There were 4 observations read from the data set WORK.JOIN.
+NOTE: The data set WORK.JOIN has 4 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-15T08:01:15.925505Z",
+  "_captured_run_id": "r_bf55bf0f59b94f8c9ab0f0abbd3f2a57",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.CONFIRMED has 6 observations and 7 variables.",
+    "NOTE: The data set WORK.COVID_19 has 6 observations and 11 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
